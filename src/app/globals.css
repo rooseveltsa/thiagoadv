@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0B0B0B;
+  --gold: #B08D57;
+  --gold-light: #D6B36A;
+  --snow: #F5F5F5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--snow);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: rgba(176, 141, 87, 0.35);
+  color: #fff;
+}
+
+/* Subtle marble noise overlay used on dark sections */
+.bg-noise {
+  background-image:
+    radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    radial-gradient(rgba(176,141,87,0.04) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 1px;
+}
+
+.gold-divider {
+  height: 1px;
+  width: 64px;
+  background: linear-gradient(90deg, rgba(176,141,87,0) 0%, #B08D57 50%, rgba(176,141,87,0) 100%);
+}
+
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #B08D57;
+}
+
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.h-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.1;
+}
+
+/* Faint vertical column accents for premium dark sections */
+.columns-accent {
+  background-image:
+    linear-gradient(to right, rgba(176,141,87,0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(176,141,87,0) 0 100%);
+  background-size: 240px 100%;
+  background-repeat: repeat-x;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E1E1E;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2a;
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Decorative serif rule used across hero & section titles */
+.serif-rule::before,
+.serif-rule::after {
+  content: "";
+  display: inline-block;
+  height: 1px;
+  width: 28px;
+  background: #B08D57;
+  vertical-align: middle;
+  margin: 0 14px;
+  opacity: 0.7;
+}
